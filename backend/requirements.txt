@@ -1,7 +1,0 @@
-fastapi
-uvicorn[standard]
-langgraph
-langchain-core
-pydantic-settings
-python-dotenv
-

@@ -1,0 +1,4 @@
+project-includes = ["backend/app", "backend/tests"]
+search-path = ["backend"]
+python-interpreter-path = "backend/.venv/bin/python"
+python-version = "3.13"

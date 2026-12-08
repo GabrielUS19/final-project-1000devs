@@ -1,10 +1,8 @@
-# app/core/config.py
 from functools import lru_cache
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Ajuste os .parent conforme a profundidade real de app/core/config.py
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -34,7 +32,7 @@ class Settings(BaseSettings):
     # Google Cloud Storage & Docs
     GOOGLE_PROJECT_ID: str | None = None
     GCS_BUCKET_NAME: str = "1000devs-agent-docs"
-    GCS_DOCS_BLOB_PATH: str = "documentos/Manual_institucional.txt"
+    GCS_DOCS_FOLDER: str = "documentos/"
     DOCS_CACHE_TTL_SECONDS: int = 3600
 
     # Vertex AI / Gemini Models

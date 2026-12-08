@@ -88,8 +88,23 @@ class DocsService:
             try:
                 client = self._get_storage_client()
                 bucket = client.bucket(self.config.GCS_BUCKET_NAME)
-                blob = bucket.blob(self.config.GCS_DOCS_BLOB_PATH)
-                self._cached_docs = blob.download_as_text(encoding="utf-8").strip()
+
+                sections: list[str] = []
+                for blob in bucket.list_blobs(prefix=self.config.GCS_DOCS_FOLDER):
+                    # Ignora a própria entrada da pasta ("documentos/") e arquivos não textuais
+                    if blob.name.endswith("/") or not blob.name.endswith((".txt", ".md")):
+                        continue
+
+                    content = blob.download_as_text(encoding="utf-8").strip()
+                    if content:
+                        sections.append(f"=== FONTE: {blob.name} ===\n{content}")
+
+                if not sections:
+                    raise RuntimeError(
+                        f"Nenhum arquivo .txt ou .md encontrado em '{self.config.GCS_DOCS_FOLDER}'."
+                    )
+
+                self._cached_docs = "\n\n".join(sections)
                 self._last_fetch_time = now
             except (GoogleAPIError, DefaultCredentialsError) as e:
                 logger.error("Falha ao buscar manual no GCS: %s", e)

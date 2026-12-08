@@ -269,7 +269,7 @@ async function sendMessage(rawText) {
     thread.messages.push({
       role: "agent",
       content:
-        "Não foi possível conectar à API da Clínica Tech Nova. Verifique se o backend está rodando em http://127.0.0.1:8000.",
+        "Não foi possível conectar à API da Clínica Tech Nova. Tente novamente mais tarde.",
       time: formatTime(),
       blocked: true,
       category: "offline",

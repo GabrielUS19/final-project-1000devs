@@ -11,6 +11,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
   </head>
   <body>
     <!-- Cabeçalho -->
@@ -30,7 +32,8 @@
           <a href="#horarios">Horários &amp; Contato</a>
         </nav>
 
-        <button id="header-open-chat" class="btn btn-primary btn-sm" type="button">
+        <button id="login-open-btn" class="btn btn-outline btn-sm" type="button">Entrar</button>
+        <button id="header-open-chat" class="btn btn-primary btn-sm" type="button" hidden>
           Falar com Assistente
         </button>
       </div>
@@ -186,6 +189,18 @@
     <!-- Widget Flutuante de Chat com IA (Canto inferior direito) -->
     <div class="chat-widget-root">
       <!-- Janela do Chat -->
+      <section id="login-window" class="login-window" aria-label="Entrar na conta" hidden>
+        <h2>Entrar para conversar</h2>
+        <p>Use seu e-mail e senha para acessar o assistente.</p>
+        <form id="login-form" class="login-form">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="username" required />
+          <label for="login-password">Senha</label>
+          <input id="login-password" type="password" autocomplete="current-password" required />
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+      </section>
       <section
         id="chat-window"
         class="chat-window"
@@ -204,31 +219,7 @@
           </div>
 
           <div class="chat-header-actions">
-            <button
-              id="toggle-history-btn"
-              class="chat-icon-btn"
-              type="button"
-              title="Histórico de conversas"
-              aria-label="Histórico de conversas"
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M12 7v5l4 2" />
-              </svg>
-            </button>
-            <button
-              id="new-thread-btn"
-              class="chat-icon-btn"
-              type="button"
-              title="Nova conversa (novo thread_id)"
-              aria-label="Nova conversa"
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 5v14" />
-                <path d="M5 12h14" />
-              </svg>
-            </button>
+            <button id="logout-btn" class="chat-icon-btn" type="button" aria-label="Sair" title="Sair">Sair</button>
             <button
               id="close-chat-btn"
               class="chat-icon-btn"
@@ -338,7 +329,6 @@
       </button>
     </div>
 
-    <script src="app.js"></script>
   </body>
 </html>
 

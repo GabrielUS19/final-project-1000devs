@@ -495,6 +495,23 @@ textarea {
   overflow: hidden;
 }
 
+.login-window {
+  width: 350px;
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+.login-window h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.login-window > p { margin: 0 0 16px; color: var(--text-secondary); font-size: .88rem; }
+.login-form { display: grid; gap: 8px; }
+.login-form label { font-size: .82rem; font-weight: 600; }
+.login-form input { width: 100%; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 8px; font: inherit; }
+.login-form .btn { margin-top: 8px; }
+.login-error { margin: 2px 0; color: var(--red-dark); font-size: .82rem; }
+
 .chat-header {
   background-color: var(--black);
   color: var(--white);

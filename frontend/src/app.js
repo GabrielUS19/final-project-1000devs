@@ -1,4 +1,4 @@
-const API_BASE_URL = `http://127.0.0.1:8000/api/v1`;
+const API_BASE_URL = `https://assistent-api-390862572178.northamerica-south1.run.app/api/v1`;
 const AUTH_KEY = "technova_auth_v1";
 const THREAD_KEY = "technova_thread_v1";
 const state = { token: localStorage.getItem(AUTH_KEY) || "", user: localStorage.getItem("technova_user_v1") || "", isOpen: false, isSending: false, messages: [] };

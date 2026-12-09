@@ -16,6 +16,8 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
     logger.info("Starting %s (v%s)", settings.APP_NAME, settings.APP_VERSION)
+    from app.db.init_db import init_db
+    await init_db()
     yield
     logger.info("Shutting down %s", settings.APP_NAME)
 

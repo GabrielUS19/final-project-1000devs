@@ -3,6 +3,7 @@ from typing import Any, Literal
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import MemorySaver
@@ -15,6 +16,13 @@ from app.schemas.agent import GuardrailVerdict
 from app.services.docs_service import DocsService, PromptType
 
 logger = logging.getLogger(__name__)
+
+def _sanitize_for_log(text: str, max_length: int = 300) -> str:
+    """Remove quebras de linha (previne Log Injection) e limita o tamanho do texto."""
+    cleaned = text.replace("\n", " ").replace("\r", " ").strip()
+    if len(cleaned) > max_length:
+        return f"{cleaned[:max_length]}... [truncado]"
+    return cleaned
 
 BLOCKED_INPUT_MESSAGE = (
     "Sua mensagem não pôde ser processada pelas políticas de segurança do atendimento. "
@@ -99,7 +107,9 @@ def build_agent_graph(
             )
             return docs_service.get_system_prompt(PromptType.MAIN)
 
-    async def guardrail_input_node(state: AgentState) -> dict[str, Any]:
+    async def guardrail_input_node(
+        state: AgentState, config: RunnableConfig
+    ) -> dict[str, Any]:
         last_message = state["messages"][-1]
         user_text = _extract_text(last_message.content)
 
@@ -115,6 +125,21 @@ def build_agent_graph(
             ]
         )
         assert isinstance(verdict, GuardrailVerdict)
+
+        if not verdict.allowed:
+            thread_id = config.get("configurable", {}).get("thread_id", "unknown")
+            logger.warning(
+                "Bloqueio no guardrail de entrada | Categoria: %s | Motivo: %s",
+                verdict.category,
+                verdict.reason,
+                extra={
+                    "event_type": "guardrail_input_blocked",
+                    "thread_id": thread_id,
+                    "category": verdict.category,
+                    "reason": verdict.reason,
+                    "input_preview": _sanitize_for_log(user_text),
+                },
+            )
 
         return {
             "input_allowed": verdict.allowed,
@@ -151,7 +176,9 @@ def build_agent_graph(
             return "tools"
         return "guardrail_output"
 
-    async def guardrail_output_node(state: AgentState) -> dict[str, Any]:
+    async def guardrail_output_node(
+        state: AgentState, config: RunnableConfig
+    ) -> dict[str, Any]:
         last_message = state["messages"][-1]
         reply_text = _extract_text(last_message.content)
 
@@ -171,6 +198,19 @@ def build_agent_graph(
         assert isinstance(verdict, GuardrailVerdict)
 
         if not verdict.allowed:
+            thread_id = config.get("configurable", {}).get("thread_id", "unknown")
+            logger.warning(
+                "Bloqueio no guardrail de saída | Categoria: %s | Motivo: %s",
+                verdict.category,
+                verdict.reason,
+                extra={
+                    "event_type": "guardrail_output_blocked",
+                    "thread_id": thread_id,
+                    "category": verdict.category,
+                    "reason": verdict.reason,
+                    "output_preview": _sanitize_for_log(reply_text),
+                },
+            )
             return {
                 "output_allowed": False,
                 "guardrail_category": verdict.category,

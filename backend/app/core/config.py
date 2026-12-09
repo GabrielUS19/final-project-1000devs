@@ -19,6 +19,24 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     DEBUG: bool = False
     API_V1_STR: str = "/api/v1"
+    POSTGRES_SERVER: str = "localhost"
+    POSTGRES_PORT: int = 5432
+    POSTGRES_USER: str = "postgres"
+    POSTGRES_PASSWORD: str = "postgres"
+    POSTGRES_DB: str = "1000devs"
+    DATABASE_URL: str | None = None
+    SECRET_KEY: str = "dev-only-secret-key-change-before-deployment-12345"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    DEFAULT_USER_EMAIL: str = "admin@example.com"
+    DEFAULT_USER_PASSWORD: str = "dev-password-change-me"
+
+    @property
+    def database_url(self) -> str:
+        return self.DATABASE_URL or (
+            f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
+            f"@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        )
 
     # Explicit browser origins (avoid ["*"] when allow_credentials=True)
     CORS_ORIGINS: list[str] = [

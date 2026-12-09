@@ -2,7 +2,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.api.dependencies import get_agent_service
+from app.api.dependencies import get_agent_service, get_current_user
 from app.schemas.agent import ChatRequest, ChatResponse
 from app.services.agent_service import AgentService
 
@@ -13,6 +13,7 @@ router = APIRouter(prefix="/agent", tags=["Agent"])
 @router.post("/chat", response_model=ChatResponse, status_code=status.HTTP_200_OK)
 async def chat_with_agent(
     payload: ChatRequest,
+    current_user=Depends(get_current_user),
     agent_service: AgentService = Depends(get_agent_service),
 ) -> ChatResponse:
     """Validate input, run the guardrail + main LangGraph pipeline, and return the reply."""

@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1.7
-
 # Build dependencies in a separate stage so the runtime image stays small.
 FROM python:3.13-slim AS builder
 
@@ -12,11 +10,11 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 WORKDIR /app
 
-# Install locked runtime dependencies first to preserve Docker layer caching.
-RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    uv sync --locked --no-install-project
+# Copy only dependency definitions first to preserve Docker layer caching.
+COPY pyproject.toml uv.lock ./
+
+# Install locked runtime dependencies without cache mounts (Cloud Build compatible).
+RUN uv sync --locked --no-install-project --no-cache
 
 # Runtime image: same Python base as the builder, without uv or build tools.
 FROM python:3.13-slim AS runtime

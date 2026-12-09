@@ -22,7 +22,8 @@ Pessoa usuária
      │
      ▼
 Frontend (HTML, CSS e JavaScript)
-     │ POST /api/v1/agent/chat
+     │ POST /api/v1/auth/login → token Bearer
+     │ POST /api/v1/agent/chat (autenticado)
      ▼
 API FastAPI ──► Guardrail de entrada
                        │
@@ -82,14 +83,16 @@ frontend/src/
    ```dotenv
    GOOGLE_PROJECT_ID=seu-id-de-projeto
    GCS_BUCKET_NAME=1000devs-agent-docs
-   GCS_DOCS_BLOB_PATH=documentos/Manual_institucional.txt
+   GCS_DOCS_FOLDER=documentos/
    ```
 
-   `GOOGLE_PROJECT_ID` é necessário para inicializar os modelos e o cliente do GCS. O bucket e o caminho acima são os valores padrão do projeto; confirme se existem no seu ambiente. Não coloque chaves ou segredos no repositório.
+   `GOOGLE_PROJECT_ID` é necessário para inicializar os modelos e o cliente do GCS. O bucket e a pasta acima são os valores padrão do projeto; confirme se existem no seu ambiente. O serviço lê arquivos `.txt` e `.md` dessa pasta. Não coloque chaves ou segredos no repositório.
 
    Os modelos podem ser ajustados pelas variáveis `GUARDRAIL_MODEL_NAME` e `MAIN_MODEL_NAME`. Os nomes padrão estão definidos em `backend/app/core/config.py`. A configuração de cache do manual é `DOCS_CACHE_TTL_SECONDS` (padrão: 3600 segundos).
 
 3. Disponibilize no GCS o manual institucional que será usado como fonte de conhecimento. O agente não tem um fallback local para esse documento; sem acesso ao GCS, consultas que dependam do manual não poderão ser respondidas com base institucional.
+
+4. Configure o PostgreSQL e a conexão em `backend/.env`. Por padrão, a aplicação usa `localhost:5432`, banco `1000devs` e usuário `postgres`; crie o banco antes de iniciar a API. A aplicação cria as tabelas e um usuário inicial na primeira execução. Defina `DEFAULT_USER_EMAIL` e `DEFAULT_USER_PASSWORD` com os dados desejados para esse usuário. Se já existir um usuário com esse e-mail, a senha não será redefinida automaticamente.
 
 ## Executar localmente
 
@@ -110,7 +113,9 @@ cd frontend/src
 python -m http.server 5500
 ```
 
-Abra `http://127.0.0.1:5500`. O endereço usado pelo frontend está definido em `frontend/src/app.js` como `http://127.0.0.1:8000/api/v1`. Se mudar a porta ou o host da API, atualize `API_BASE_URL` nesse arquivo. A API já configura CORS para a origem local na porta 5500.
+Abra `http://127.0.0.1:5500`. O frontend envia as chamadas para `http://127.0.0.1:8000/api/v1`, configurado em `frontend/src/app.js` como `API_BASE_URL`.
+
+Para hospedar frontend e backend separadamente, atualize `API_BASE_URL` em `frontend/src/app.js` para o endereço público da API, incluindo `/api/v1`, e configure `CORS_ORIGINS` no backend para permitir a origem pública do frontend.
 
 ## Endpoints principais
 
@@ -118,6 +123,7 @@ Abra `http://127.0.0.1:5500`. O endereço usado pelo frontend está definido em 
 |---|---|---|
 | `GET` | `/health` | Verificação simples de disponibilidade. |
 | `GET` | `/api/v1/health` | Disponibilidade com nome e versão da aplicação. |
+| `POST` | `/api/v1/auth/login` | Login OAuth2 com e-mail e senha; retorna token Bearer. |
 | `POST` | `/api/v1/agent/chat` | Envia uma mensagem ao agente. |
 
 Exemplo de requisição ao chat:
@@ -129,7 +135,7 @@ Exemplo de requisição ao chat:
 }
 ```
 
-`thread_id` é opcional; quando omitido, a API cria um identificador. A resposta inclui `reply`, `thread_id`, `blocked` e, quando aplicável, `guardrail_category`. As conversas apresentadas no histórico do navegador ficam no `localStorage`; o grafo usa um checkpoint em memória no processo da API, sem persistência durável entre reinicializações.
+O endpoint de chat exige `Authorization: Bearer <access_token>`. O frontend envia o formulário de login como `application/x-www-form-urlencoded`, usando `username` (e-mail) e `password`. A interface mantém uma conversa única por e-mail, sem ação para iniciar outra conversa. O histórico e o identificador da conversa ficam no `localStorage` do navegador; o grafo usa checkpoint em memória no processo da API, sem persistência durável entre reinicializações. Ao sair, o token é removido do navegador.
 
 ## Segurança e limites do protótipo
 

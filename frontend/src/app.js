@@ -84,3 +84,39 @@ el.form.addEventListener("submit", (event) => { event.preventDefault(); sendMess
 el.prompts.forEach((btn) => btn.addEventListener("click", () => sendMessage(btn.dataset.prompt || "")));
 if (state.token && state.user) setAuthenticated(state.token, state.user);
 else { logout(); }
+
+const THEME_KEY = "technova_theme_v1";
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  if (isDark) document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", isDark ? "Ativar modo claro" : "Ativar modo noturno");
+    themeToggle.title = isDark ? "Alternar para modo claro" : "Alternar para modo noturno";
+  }
+}
+
+applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+}
+
+const loginCloseBtn = document.getElementById("login-close-btn");
+if (loginCloseBtn) {
+  loginCloseBtn.addEventListener("click", () => {
+    el.loginWindow.hidden = true;
+  });
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !el.loginWindow.hidden) {
+    el.loginWindow.hidden = true;
+  }
+});

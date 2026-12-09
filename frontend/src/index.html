@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clínica Tech Nova — Oncologia &amp; Acolhimento</title>
+    <title>Clínica TechNova — Oncologia e acolhimento</title>
+    <script>
+      if (localStorage.getItem("technova_theme_v1") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,24 +23,55 @@
     <!-- Cabeçalho -->
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#inicio" class="logo" aria-label="Clínica Tech Nova">
-          <span class="logo-mark" aria-hidden="true">TN</span>
-          <span class="logo-text">
-            <strong>Tech Nova</strong>
-            <small>Clínica Médica</small>
-          </span>
+        <a href="#inicio" class="logo" aria-label="TechNova — Clínica Médica">
+          <img
+            src="assets/logo.png"
+            alt="TechNova — Clínica Médica"
+            class="logo-img logo-img-light"
+          />
+          <img
+            src="assets/logo_white.png"
+            alt="TechNova — Clínica Médica"
+            class="logo-img logo-img-dark"
+          />
         </a>
 
         <nav class="main-nav" aria-label="Navegação principal">
           <a href="#especialidades">Especialidades</a>
-          <a href="#sobre">Sobre a Clínica</a>
+          <a href="#sobre">Sobre a clínica</a>
           <a href="#horarios">Horários &amp; Contato</a>
         </nav>
 
-        <button id="login-open-btn" class="btn btn-outline btn-sm" type="button">Entrar</button>
-        <button id="header-open-chat" class="btn btn-primary btn-sm" type="button" hidden>
-          Falar com Assistente
-        </button>
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            aria-label="Ativar modo noturno"
+            aria-pressed="false"
+            title="Alternar modo noturno"
+          >
+            <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button id="login-open-btn" class="btn btn-outline btn-sm" type="button">Entrar</button>
+          <button id="header-open-chat" class="btn btn-primary btn-sm" type="button" hidden>
+            Falar com assistente
+          </button>
+        </div>
       </div>
     </header>
 
@@ -44,12 +80,12 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-content">
-            <span class="pill">Unidade de Oncologia Torácica</span>
+            <span class="pill">Unidade de oncologia torácica</span>
             <h1>
               Cuidado humano, tecnologia e precisão em cada etapa do seu tratamento.
             </h1>
             <p class="hero-subtitle">
-              Na <strong>Clínica Tech Nova</strong>, integramos equipe multidisciplinar,
+              Na <strong>Clínica TechNova</strong>, integramos equipe multidisciplinar,
               estrutura moderna e acolhimento contínuo para pacientes e acompanhantes.
             </p>
             <div class="hero-actions">
@@ -61,15 +97,15 @@
           </div>
 
           <div class="hero-card">
-            <div class="hero-card-badge">Atendimento Integrado</div>
+            <div class="hero-card-badge">Atendimento integrado</div>
             <ul class="hero-metrics">
               <li>
-                <strong>Seg a Sex</strong>
-                <span>07h00 às 19h00 — Ambulatório e Exames</span>
+                <strong>Seg a sex</strong>
+                <span>07h00 às 19h00 — Ambulatório e exames</span>
               </li>
               <li>
-                <strong>5 Setores</strong>
-                <span>Oncologia Clínica, Radioterapia, Nutrição, Psicologia e Serviço Social</span>
+                <strong>5 setores</strong>
+                <span>Oncologia clínica, radioterapia, nutrição, psicologia e serviço social</span>
               </li>
               <li>
                 <strong>Assistente IA 24h</strong>
@@ -84,8 +120,8 @@
       <section id="especialidades" class="section section-light">
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Nossos Serviços</span>
-            <h2>Especialidades e Núcleos de Apoio</h2>
+            <span class="section-tag">Nossos serviços</span>
+            <h2>Especialidades e núcleos de apoio</h2>
             <p>
               Atuação coordenada para garantir agilidade nos exames, conforto no atendimento
               e suporte completo ao paciente.
@@ -95,7 +131,7 @@
           <div class="cards-grid">
             <article class="info-card">
               <div class="card-accent">01</div>
-              <h3>Oncologia Clínica</h3>
+              <h3>Oncologia clínica</h3>
               <p>
                 Acompanhamento especializado com protocolos atualizados, consultas
                 programadas e integração direta com a equipe de enfermagem.
@@ -104,7 +140,7 @@
 
             <article class="info-card">
               <div class="card-accent">02</div>
-              <h3>Radioterapia de Precisão</h3>
+              <h3>Radioterapia de precisão</h3>
               <p>
                 Planejamento individualizado e equipamentos de alta acurácia para
                 sessões rápidas e seguras.
@@ -113,9 +149,9 @@
 
             <article class="info-card">
               <div class="card-accent">03</div>
-              <h3>Acolhimento Multidisciplinar</h3>
+              <h3>Acolhimento multidisciplinar</h3>
               <p>
-                Suporte contínuo em Nutrição, Psicologia e Serviço Social para
+                Suporte contínuo em nutrição, psicologia e serviço social para
                 orientar o paciente e seus familiares em toda a jornada.
               </p>
             </article>
@@ -138,11 +174,11 @@
           </div>
           <div class="about-highlights">
             <div class="highlight-box">
-              <strong>Documentos &amp; Preparo</strong>
+              <strong>Documentos &amp; preparo</strong>
               <span>Confirme documentos necessários e recomendações antes da consulta.</span>
             </div>
             <div class="highlight-box">
-              <strong>Encaminhamento Humano</strong>
+              <strong>Encaminhamento humano</strong>
               <span>Casos clínicos ou urgências são direcionados à equipe assistencial.</span>
             </div>
           </div>
@@ -153,15 +189,15 @@
       <section id="horarios" class="section section-light">
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Informações Úteis</span>
-            <h2>Horários e Localização</h2>
+            <span class="section-tag">Informações úteis</span>
+            <h2>Horários e localização</h2>
           </div>
 
           <div class="contact-grid">
             <div class="contact-card">
-              <h3>Horário de Funcionamento</h3>
-              <p>Segunda a Sexta-feira: 07h00 às 19h00</p>
-              <p>Sábados (Exames agendados): 08h00 às 13h00</p>
+              <h3>Horário de funcionamento</h3>
+              <p>Segunda a sexta-feira: 07h00 às 19h00</p>
+              <p>Sábados (exames agendados): 08h00 às 13h00</p>
             </div>
             <div class="contact-card">
               <h3>Endereço</h3>
@@ -169,8 +205,8 @@
               <p>São Paulo — SP</p>
             </div>
             <div class="contact-card">
-              <h3>Canais Oficiais</h3>
-              <p>Central de Agendamento: (11) 3000-0000</p>
+              <h3>Canais oficiais</h3>
+              <p>Central de agendamento: (11) 3000-0000</p>
               <p>Recepção: atendimento@clinicatechnova.com.br</p>
             </div>
           </div>
@@ -181,7 +217,7 @@
     <!-- Rodapé -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>&copy; 2026 Clínica Tech Nova. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Clínica TechNova. Todos os direitos reservados.</p>
         <span>Projeto 1000DEVs — LangGraph + FastAPI</span>
       </div>
     </footer>
@@ -190,7 +226,21 @@
     <div class="chat-widget-root">
       <!-- Janela do Chat -->
       <section id="login-window" class="login-window" aria-label="Entrar na conta" hidden>
-        <h2>Entrar para conversar</h2>
+        <div class="login-window-header">
+          <h2>Entrar para conversar</h2>
+          <button
+            id="login-close-btn"
+            class="login-close-btn"
+            type="button"
+            title="Fechar"
+            aria-label="Fechar janela de login"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
         <p>Use seu e-mail e senha para acessar o assistente.</p>
         <form id="login-form" class="login-form">
           <label for="login-email">E-mail</label>
@@ -204,14 +254,14 @@
       <section
         id="chat-window"
         class="chat-window"
-        aria-label="Assistente Virtual Tech Nova"
+        aria-label="Assistente Virtual TechNova"
         hidden
       >
         <header class="chat-header">
           <div class="chat-header-info">
             <span class="chat-avatar-dot" aria-hidden="true">IA</span>
             <div>
-              <h2>Assistente Tech Nova</h2>
+              <h2>Assistente TechNova</h2>
               <p id="thread-badge" class="thread-badge" title="Identificador da conversa atual">
                 Thread: --
               </p>
@@ -249,7 +299,7 @@
         <!-- Corpo das mensagens -->
         <div id="chat-messages" class="chat-messages" aria-live="polite">
           <div id="chat-welcome" class="chat-welcome">
-            <p class="welcome-title">Olá! Sou o assistente da Clínica Tech Nova.</p>
+            <p class="welcome-title">Olá! Sou o assistente da Clínica TechNova.</p>
             <p class="welcome-sub">
               Posso ajudar com horários, localização de setores e preparo padrão para
               consultas e exames.

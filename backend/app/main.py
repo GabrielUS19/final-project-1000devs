@@ -1,5 +1,8 @@
 from contextlib import asynccontextmanager
 import logging
+from app.core.logging import setup_logging
+
+setup_logging()
 
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware

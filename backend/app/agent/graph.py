@@ -187,7 +187,7 @@ def build_agent_graph(
         output_text = _extract_text(response.content)
 
         logger.info(
-            "Resposta gerada pelo agente principal | Latência: %.2fms | Tools: %s",
+            "Resposta gerada pelo agente principal | Tools: %s",
             tool_calls or "none",
             extra={
                 "event_type": "main_agent_completed",

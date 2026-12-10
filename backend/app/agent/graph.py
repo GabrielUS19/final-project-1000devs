@@ -161,11 +161,43 @@ def build_agent_graph(
             "final_reply": BLOCKED_INPUT_MESSAGE,
         }
 
-    async def main_agent_node(state: AgentState) -> dict[str, Any]:
+    async def main_agent_node(
+            state: AgentState, config: RunnableConfig
+    ) -> dict[str, Any]:
+        thread_id = config.get("configurable", {}).get("thread_id", "unknown")
         system_prompt = _get_main_system_prompt()
-        response = await main_model.ainvoke(
-            [SystemMessage(content=system_prompt), *state["messages"]]
+
+        try:
+            response = await main_model.ainvoke(
+                [SystemMessage(content=system_prompt), *state["messages"]]
+            )
+        except Exception:
+            logger.exception(
+                "Falha na invocação do modelo principal",
+                extra={
+                    "event_type": "main_agent_error",
+                    "thread_id": thread_id,
+                },
+            )
+            raise
+
+        usage = getattr(response, "usage_metadata", None) or {}
+        tool_calls = [tc.get("name") for tc in getattr(response, "tool_calls", [])]
+        output_text = _extract_text(response.content)
+
+        logger.info(
+            "Resposta gerada pelo agente principal | Latência: %.2fms | Tools: %s",
+            tool_calls or "none",
+            extra={
+                "event_type": "main_agent_completed",
+                "thread_id": thread_id,
+                "tool_calls": tool_calls,
+                "input_tokens": usage.get("input_tokens"),
+                "output_tokens": usage.get("output_tokens"),
+                "output_preview": _sanitize_for_log(output_text),
+            },
         )
+
         return {"messages": [response]}
 
     def route_after_main_agent(

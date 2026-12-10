@@ -39,6 +39,11 @@ def create_agent_tools(docs_service: DocsService) -> list[BaseTool]:
 
         if matched:
             return "\n\n".join(matched[:6])
+        logger.info(
+            "Consulta ao manual sem correspondência | tema: %s",
+            tema,
+            extra={"event_type": "knowledge_lookup_not_found", "topic": tema},
+        )
         return manual
 
     @tool
@@ -59,6 +64,13 @@ def create_agent_tools(docs_service: DocsService) -> list[BaseTool]:
             prioridade,
             setor,
             motivo,
+            extra={
+                "event_type": "human_handoff_requested",
+                "protocol": protocolo,
+                "priority": prioridade,
+                "department": setor,
+                "reason": motivo,
+            },
         )
         return (
             f"Encaminhamento registrado com sucesso. Protocolo: {protocolo}. "

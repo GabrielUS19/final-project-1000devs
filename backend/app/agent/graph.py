@@ -33,6 +33,7 @@ BLOCKED_OUTPUT_MESSAGE = (
     "Não foi possível concluir esta resposta dentro das diretrizes de segurança e privacidade. "
     "Para sua segurança, encaminharemos sua solicitação para nossa equipe de atendimento humano."
 )
+NO_SOURCE_MARKER = "Não encontrei informações sobre esse tema nos manuais institucionais"
 
 
 class AgentState(MessagesState):
@@ -229,8 +230,9 @@ def build_agent_graph(
         )
         assert isinstance(verdict, GuardrailVerdict)
 
+        thread_id = config.get("configurable", {}).get("thread_id", "unknown")
+
         if not verdict.allowed:
-            thread_id = config.get("configurable", {}).get("thread_id", "unknown")
             logger.warning(
                 "Bloqueio no guardrail de saída | Categoria: %s | Motivo: %s",
                 verdict.category,
@@ -250,6 +252,24 @@ def build_agent_graph(
                 "messages": [AIMessage(content=BLOCKED_OUTPUT_MESSAGE)],
                 "final_reply": BLOCKED_OUTPUT_MESSAGE,
             }
+
+        handoff_requested = any(
+            call.get("name") == "encaminhar_atendimento_humano"
+            for message in state["messages"]
+            for call in getattr(message, "tool_calls", [])
+        )
+        missing_source = NO_SOURCE_MARKER in reply_text
+        outcome = "handed_off" if handoff_requested else "unresolved" if missing_source else "success"
+        logger.info(
+            "Atendimento concluído | resultado=%s",
+            outcome,
+            extra={
+                "event_type": "customer_service_completed",
+                "thread_id": thread_id,
+                "outcome": outcome,
+                "output_preview": _sanitize_for_log(reply_text),
+            },
+        )
 
         return {
             "output_allowed": True,

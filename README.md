@@ -6,6 +6,10 @@ A proposta é demonstrar como um agente de IA pode apoiar a navegação administ
 
 > **Demonstração acadêmica:** a Clínica Tech Nova, a unidade, os horários e os demais dados exibidos são fictícios. Este projeto não representa um serviço oficial do Hospital Israelita Albert Einstein ou da Johnson & Johnson, não substitui profissionais de saúde e não deve ser usado para atendimento real ou decisões clínicas.
 
+## Deploy
+
+A aplicação está disponível online em: https://final-project-1000devs.onrender.com/
+
 ## O que o projeto demonstra
 
 - Conversação com escopo administrativo: horários, localização, preparo e navegação entre setores, conforme informações documentadas.
